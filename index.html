@@ -202,8 +202,8 @@
 
   /* ===== Hero ===== */
   .hero {
-    min-height: 100vh;
-    min-height: 100dvh; /* 모바일 주소창 높이 변화 대응 (미지원 시 위 100vh 사용) */
+    min-height: 86vh;
+    min-height: 86dvh; /* 첫 화면 아래 고객사 띠가 보이도록 높이를 줄임 */
     display: flex;
     align-items: center;
     position: relative;
@@ -220,8 +220,26 @@
   }
   .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: center; }
   .hero-content { position: relative; }
-  .hero-photo { margin: 0; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; opacity: 0; animation: fadeUp 0.9s ease 0.3s forwards; }
-  .hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  /* 제조 업무 흐름 카드 (HeroFlow) */
+  .hero-flow { background: var(--bg-card); border: 1px solid var(--line); border-radius: 20px; padding: 30px 30px 24px; opacity: 0; animation: fadeUp 0.9s ease 0.3s forwards; }
+  /* .hero p 규칙(크기·여백·등장 애니메이션)이 카드 안 문단에 번지지 않게 되돌린다 */
+  .hero-flow p { max-width: none; opacity: 1; animation: none; line-height: 1.5; }
+  .hero-flow .hf-title { font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: var(--clay); margin-bottom: 20px; }
+  .hf-list { list-style: none; position: relative; }
+  .hf-list::before { content: ''; position: absolute; left: 17px; top: 18px; bottom: 18px; width: 1.5px; background: var(--clay-soft); opacity: 0.45; }
+  .hf-list li { position: relative; display: grid; grid-template-columns: 36px 1fr; column-gap: 16px; align-items: center; padding: 9px 0; }
+  .hf-num { grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; background: var(--clay); color: #fff; font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; position: relative; }
+  .hf-name { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.35; }
+  .hf-desc { font-size: 14px; color: var(--ink-muted); line-height: 1.45; }
+  .hero-flow .hf-foot { margin: 16px 0 0; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+
+  /* 첫 화면 바로 아래 고객사 띠 (로고 허락 전에는 글자) */
+  .client-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 26px 0; }
+  .client-strip .container { display: flex; align-items: center; gap: 14px 30px; flex-wrap: wrap; }
+  .cs-label { font-size: 13px; font-weight: 600; letter-spacing: 1px; color: var(--ink-muted); }
+  .cs-list { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 30px; flex: 1; }
+  .cs-list li { font-size: 16px; font-weight: 700; color: var(--ink-soft); }
+
   .hero-badge {
     display: inline-flex;
     align-items: center;
@@ -240,15 +258,16 @@
   .hero-badge .dot { width: 7px; height: 7px; background: var(--clay); border-radius: 50%; }
   .hero h1 {
     font-family: var(--serif);
-    font-size: clamp(38px, 6vw, 68px);
+    font-size: clamp(30px, 4.2vw, 48px);
     font-weight: 700;
-    line-height: 1.14;
-    letter-spacing: -1.5px;
+    line-height: 1.22;
+    letter-spacing: -1.2px;
     color: var(--ink);
-    margin-bottom: 28px;
+    margin-bottom: 20px;
     opacity: 0;
     animation: fadeUp 0.8s ease 0.12s forwards;
   }
+  .nw { white-space: nowrap; }
   .hero h1 em {
     font-style: italic;
     color: var(--clay);
@@ -262,6 +281,7 @@
     opacity: 0;
     animation: fadeUp 0.8s ease 0.26s forwards;
   }
+  .hero p.hero-slogan { font-size: clamp(17px, 2vw, 21px); font-weight: 600; color: var(--clay); margin-bottom: 14px; line-height: 1.5; animation-delay: 0.2s; }
   .hero-actions {
     display: flex; gap: 13px; flex-wrap: wrap;
     opacity: 0;
@@ -326,7 +346,7 @@
   .about { background: var(--bg); }
   .stats {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
   .stat-card {
@@ -419,7 +439,7 @@
     border-top: 1px solid var(--line);
     font-size: 14px; line-height: 1.6; color: var(--ink-muted);
   }
-  .biz-case strong { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--clay); margin-bottom: 4px; }
+  .biz-case strong { display: block; font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--clay); margin-bottom: 4px; }
   .biz-tag {
     padding: 8px 15px;
     background: var(--bg-card);
@@ -463,8 +483,25 @@
     color: var(--ink-soft);
   }
 
+  /* ===== Cases — 좌우 2단으로 '가운데 제목 + 카드' 반복을 끊는다 ===== */
+  .cases { background: var(--bg); }
+  .cases-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: start; }
+  .cases-head { position: sticky; top: 110px; }
+  .cases-head h2 { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; letter-spacing: -1px; line-height: 1.25; margin-bottom: 18px; color: var(--ink); }
+  .cases-head h2 em { font-style: italic; color: var(--clay); }
+  .cases-head p { font-size: 16.5px; color: var(--ink-muted); line-height: 1.75; }
+  .case { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .case:first-child { padding-top: 0; }
+  .case:last-child { border-bottom: none; padding-bottom: 0; }
+  .case h3 { display: flex; align-items: center; justify-content: space-between; gap: 14px; font-family: var(--serif); font-size: 22px; font-weight: 700; color: var(--ink); margin-bottom: 14px; }
+  .case dl { display: grid; grid-template-columns: 64px 1fr; gap: 10px 16px; }
+  .case dt { font-size: 13px; font-weight: 600; color: var(--clay); padding-top: 2px; }
+  .case dd { font-size: 15px; line-height: 1.65; color: var(--ink-soft); }
+
   /* ===== Clients ===== */
-  .clients { background: var(--bg); }
+  .clients { background: var(--bg-card); }
+  .clients .ledger-group { background: var(--bg); }
+  .clients .ledger-status:not(.is-live), .clients .client-chip { background: var(--bg-card); }
   /* 분야별 카드 안에 고객사 · 수행 시스템 · 상태를 한 줄씩. 링크가 아니므로 hover 시 떠오르지 않는다 */
   .ledger { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; max-width: 1000px; margin: 0 auto; }
   .ledger-group {
@@ -506,7 +543,7 @@
   .ledger-status {
     grid-area: status;
     justify-self: end;
-    font-size: 12.5px; font-weight: 600;
+    font-size: 13px; font-weight: 600;
     padding: 4px 11px; border-radius: 100px;
     background: var(--bg);
     border: 1px solid var(--line);
@@ -524,7 +561,9 @@
   .ai-section .section-head h2 { color: #EAF4FB; }
   .ai-section .section-head h2 em { color: var(--cyan); }
   .ai-section .section-head p { color: rgba(234,244,251,0.62); }
-  .ai-features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; position: relative; z-index: 2; }
+  .ai-features { display: grid; grid-template-columns: 1fr; gap: 22px; position: relative; z-index: 2; max-width: 760px; margin: 0 auto; }
+  /* 준비 중인 항목은 카드가 아니라 로드맵 한 줄 */
+  .ai-roadmap { position: relative; z-index: 2; max-width: 760px; margin: 22px auto 0; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; color: rgba(234,244,251,0.7); font-size: 14.5px; line-height: 1.6; }
   .ai-card {
     background: rgba(234,244,251,0.05);
     border: 1px solid rgba(234,244,251,0.12);
@@ -537,7 +576,7 @@
   .ai-card .num { font-family: var(--serif); font-size: 30px; font-weight: 700; color: var(--cyan); }
   /* 적용 중 / 준비 중 — 완료형으로 과장하지 않고 단계를 그대로 보여준다 */
   .ai-status {
-    font-size: 12px; font-weight: 600; letter-spacing: 0.5px;
+    font-size: 13px; font-weight: 600; letter-spacing: 0.5px;
     padding: 4px 11px; border-radius: 100px;
     border: 1px solid rgba(65,190,232,0.5);
     color: var(--cyan);
@@ -703,13 +742,17 @@
       scroll-behavior: auto !important;
     }
     .reveal { opacity: 1 !important; transform: none !important; }
-    .hero-badge, .hero h1, .hero p, .hero-actions, .hero-photo { opacity: 1 !important; animation: none !important; }
+    .hero-badge, .hero h1, .hero p, .hero-actions, .hero-flow { opacity: 1 !important; animation: none !important; }
   }
 
   /* ===== Responsive ===== */
   @media (max-width: 900px) {
     .hero-grid { grid-template-columns: 1fr; gap: 40px; }
-    .hero-photo { aspect-ratio: 16 / 10; border-radius: 20px; }
+    .hero { min-height: 0; }
+    .client-strip .container { flex-direction: column; align-items: flex-start; gap: 12px; }
+    .cs-list { gap: 8px 22px; }
+    .cases-wrap { grid-template-columns: 1fr; gap: 36px; }
+    .cases-head { position: static; }
     .menu-toggle { display: grid; place-items: center; }
     /* 44px 타깃 2개가 들어갈 자리를 확보 */
     .nav-right { gap: 10px; }
@@ -745,7 +788,7 @@
     /* 드롭다운에서는 밑줄 대신 배경으로 현재 위치를 표시 */
     nav a.is-active:not(.nav-cta) { background: var(--clay-bg); }
     nav a.is-active:not(.nav-cta)::after { display: none; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats { grid-template-columns: repeat(3, 1fr); }
     .mv-grid { grid-template-columns: 1fr; }
     .biz-grid { grid-template-columns: 1fr; }
     .biz-extra { flex-direction: column; align-items: flex-start; gap: 20px; }
@@ -809,16 +852,44 @@
   <div class="container hero-grid">
   <div class="hero-content">
     <div class="hero-badge"><span class="dot"></span><span data-i18n="hero.badge">2014년부터 함께한 제조·공공 IT 파트너</span></div>
-    <h1 data-i18n="hero.title">고객의 능력이<br><em>샘솟듯</em> 넘쳐나도록</h1>
+    <h1 data-i18n="hero.title">제조 <span class="nw">원가·SCM·MES와</span><br>공공 시스템을 <em class="nw">구축·운영</em>합니다</h1>
+    <p class="hero-slogan" data-i18n="hero.slogan">고객의 능력이 샘솟듯 넘쳐나도록</p>
     <p data-i18n="hero.sub">주식회사 새암정보는 구매원가·제조원가·SCM·전자계약으로 제조기업의 핵심 업무를 하나로 잇고, 공공사업에 특화된 IT 서비스를 제공하는 IT 전문기업입니다.</p>
     <div class="hero-actions">
       <a href="#business" class="btn btn-primary"><span data-i18n="hero.btn.primary">사업영역 보기</span> <span class="hero-arrow">→</span></a>
       <a href="#contact" class="btn btn-ghost" data-i18n="hero.btn.ghost">문의하기</a>
     </div>
   </div>
-  <figure class="hero-photo"><img src="assets/photo/hero-buildings.jpg" alt="" width="1600" height="1100" fetchpriority="high"></figure>
+  <div class="hero-flow">
+    <p class="hf-title" data-i18n="hero.flow.title">제조 업무 흐름</p>
+    <ol class="hf-list">
+      <li><span class="hf-num" aria-hidden="true">1</span><span class="hf-name" data-i18n="hero.flow.1">전자계약</span><span class="hf-desc" data-i18n="hero.flow.1.d">협력업체와 계약 체결</span></li>
+      <li><span class="hf-num" aria-hidden="true">2</span><span class="hf-name" data-i18n="hero.flow.2">협력업체 구매 (SCM)</span><span class="hf-desc" data-i18n="hero.flow.2.d">자재 발주와 납품</span></li>
+      <li><span class="hf-num" aria-hidden="true">3</span><span class="hf-name" data-i18n="hero.flow.3">구매원가</span><span class="hf-desc" data-i18n="hero.flow.3.d">구매 단가와 원가 관리</span></li>
+      <li><span class="hf-num" aria-hidden="true">4</span><span class="hf-name" data-i18n="hero.flow.4">생산 (MES)</span><span class="hf-desc" data-i18n="hero.flow.4.d">생산 현장 실행과 실적</span></li>
+      <li><span class="hf-num" aria-hidden="true">5</span><span class="hf-name" data-i18n="hero.flow.5">제조원가</span><span class="hf-desc" data-i18n="hero.flow.5.d">제조원가 산출과 관리</span></li>
+    </ol>
+    <p class="hf-foot" data-i18n="hero.flow.foot">현재 운영 중인 시스템 7개</p>
+  </div>
   </div>
 </section>
+
+<!-- 고객사 띠 — 로고 사용 허락 전에는 글자로 -->
+<div class="client-strip">
+  <div class="container">
+    <span class="cs-label" data-i18n="clients.others">함께한 고객사</span>
+    <ul class="cs-list">
+      <li data-i18n="clients.mfg.1">평화발레오</li>
+      <li data-i18n="clients.mfg.3">VPH메탈</li>
+      <li data-i18n="clients.mfg.2">평화정공</li>
+      <li data-i18n="clients.mfg.6">크레텍</li>
+      <li data-i18n="clients.pub.1">한국교육학술정보원(KERIS)</li>
+      <li data-i18n="clients.pub.3">대구광역시청</li>
+      <li data-i18n="clients.pub.4">DGIST</li>
+      <li data-i18n="clients.pub.2">한국산업인력공단</li>
+    </ul>
+  </div>
+</div>
 
 <!-- About / Stats -->
 <section class="about" id="about">
@@ -829,10 +900,9 @@
       <p data-i18n="about.desc">고객의 기술과 능력이 샘솟듯 넘쳐날 수 있도록, 맞춤형 IT 솔루션으로 기업의 지속 가능한 성장을 돕는 신뢰할 수 있는 파트너가 되겠습니다.</p>
     </div>
     <div class="stats">
-      <div class="stat-card reveal"><div class="stat-num">2014</div><div class="stat-label" data-i18n="about.stat.founded">설립 연도</div></div>
       <div class="stat-card reveal"><div class="stat-num" data-target="7">7<span class="suffix" data-i18n="about.stat.suffix.core">개</span></div><div class="stat-label" data-i18n="about.stat.core">운영 중인 시스템</div></div>
       <div class="stat-card reveal"><div class="stat-num" data-target="10">10</div><div class="stat-label" data-i18n="about.stat.clients">주요 고객사</div></div>
-      <div class="stat-card reveal"><div class="stat-num" data-target="12">12<span class="suffix" data-i18n="about.stat.suffix.years">년+</span></div><div class="stat-label" data-i18n="about.stat.expertise">축적된 전문성</div></div>
+      <div class="stat-card reveal"><div class="stat-num" data-target="12">12<span class="suffix" data-i18n="about.stat.suffix.years">년+</span></div><div class="stat-label" data-i18n="about.stat.expertise">2014년 설립 · 축적된 전문성</div></div>
     </div>
 
     <div class="mv-grid">
@@ -914,6 +984,41 @@
   </div>
 </section>
 
+<!-- Cases -->
+<section class="cases" id="cases">
+  <div class="container cases-wrap">
+    <div class="cases-head reveal">
+      <span class="section-tag">Case Studies</span>
+      <h2 data-i18n="cases.title">구축에서 끝나지 않고<br><em>운영</em>까지 맡습니다</h2>
+      <p data-i18n="cases.desc">고객사에서 실제로 한 일과 지금까지 이어지고 있는 결과입니다.</p>
+    </div>
+    <div class="cases-list">
+      <article class="case reveal">
+        <h3><span data-i18n="clients.mfg.1">평화발레오</span><span class="ledger-status is-live" data-i18n="clients.status.live">운영 중</span></h3>
+        <dl>
+          <dt data-i18n="cases.label.context">상황</dt><dd data-i18n="cases.1.context">회사 설립 이전부터 구축·유지보수해 온 E-SI(협력업체 자재 구매 SCM)는 ASP 기반 시스템이었습니다.</dd>
+          <dt data-i18n="cases.label.work">한 일</dt><dd data-i18n="cases.1.work">2014년 회사 설립과 함께 E-SI를 ASP.NET(C#)으로 개편하고, 전자계약·구매원가·SAP 연계 모니터링을 추가했습니다.</dd>
+          <dt data-i18n="cases.label.result">결과</dt><dd data-i18n="cases.1.result">2014년부터 지금까지 운영을 이어 오고 있으며, 현재 E-SI를 포함해 6개 시스템을 맡고 있습니다.</dd>
+        </dl>
+      </article>
+      <article class="case reveal">
+        <h3><span data-i18n="clients.mfg.3">VPH메탈</span><span class="ledger-status is-live" data-i18n="clients.status.live">운영 중</span></h3>
+        <dl>
+          <dt data-i18n="cases.label.work">한 일</dt><dd data-i18n="cases.2.work">2018년 MES를 구축했습니다.</dd>
+          <dt data-i18n="cases.label.result">결과</dt><dd data-i18n="cases.2.result">구축 이후 지금까지 유지보수를 맡고 있습니다.</dd>
+        </dl>
+      </article>
+      <article class="case reveal">
+        <h3><span data-i18n="clients.pub.1">한국교육학술정보원(KERIS)</span><span class="ledger-status" data-i18n="clients.status.joined">사업 참여</span></h3>
+        <dl>
+          <dt data-i18n="cases.label.work">한 일</dt><dd data-i18n="cases.3.work">2016년 NEIS 기능개선 사업부터 2023년 4세대 NEIS 구축·기술지원 사업까지 참여했습니다.</dd>
+          <dt data-i18n="cases.label.result">결과</dt><dd data-i18n="cases.3.result">2024·2025년에도 기술지원과 유치원 관련 사업에 참여했습니다.</dd>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
 <!-- Clients -->
 <section class="clients" id="clients">
   <div class="container">
@@ -966,17 +1071,8 @@
         <h3 data-i18n="ai.card.1.title">AI 활용 개발·유지보수</h3>
         <p data-i18n="ai.card.1.desc">운영 중인 시스템의 유지보수를 위한 사내 개발 하네스(공통 개발·검증 기반) 구축과 개발 코딩에 AI 도구를 적용해, 요구사항 분석부터 코드 생성·검토까지 개발 속도와 품질을 함께 높이고 있습니다.</p>
       </div>
-      <div class="ai-card reveal">
-        <div class="ai-card-head"><div class="num">02</div><span class="ai-status" data-i18n="ai.card.2.status">준비 중</span></div>
-        <h3 data-i18n="ai.card.2.title">AI 기반 생산계획·재고관리</h3>
-        <p data-i18n="ai.card.2.desc">축적된 MES·SCM 데이터를 바탕으로 수요 예측과 생산 일정 자동 생성 모델을 준비하고 있습니다. 운영 중인 고객사 현장부터 순차 적용할 계획입니다.</p>
-      </div>
-      <div class="ai-card reveal">
-        <div class="ai-card-head"><div class="num">03</div><span class="ai-status" data-i18n="ai.card.3.status">준비 중</span></div>
-        <h3 data-i18n="ai.card.3.title">데이터 분석·최적화</h3>
-        <p data-i18n="ai.card.3.desc">원가·품질·설비 데이터에서 이상 징후와 개선 여지를 찾아내는 분석 서비스를 준비하고 있습니다.</p>
-      </div>
     </div>
+    <p class="ai-roadmap reveal"><span class="ai-status" data-i18n="ai.roadmap.label">준비 중</span><span data-i18n="ai.roadmap">AI 기반 생산계획·재고관리, 원가·품질·설비 데이터 분석</span></p>
   </div>
 </section>
 
@@ -1119,12 +1215,20 @@
       "nav.about":"회사소개","nav.business":"사업영역","nav.clients":"고객사","nav.ai":"AI 역량","nav.history":"연혁","nav.contact":"문의하기",
       "brand.name":"새암<span>정보</span>","brand.tagline":"SAEAM INFORMATION",
       "hero.badge":"2014년부터 함께한 제조·공공 IT 파트너",
-      "hero.title":"고객의 능력이<br><em>샘솟듯</em> 넘쳐나도록",
+      "hero.title":"제조 <span class=\"nw\">원가·SCM·MES와</span><br>공공 시스템을 <em class=\"nw\">구축·운영</em>합니다",
+      "hero.slogan":"고객의 능력이 샘솟듯 넘쳐나도록",
+      "hero.flow.title":"제조 업무 흐름","hero.flow.1":"전자계약","hero.flow.1.d":"협력업체와 계약 체결","hero.flow.2":"협력업체 구매 (SCM)","hero.flow.2.d":"자재 발주와 납품","hero.flow.3":"구매원가","hero.flow.3.d":"구매 단가와 원가 관리","hero.flow.4":"생산 (MES)","hero.flow.4.d":"생산 현장 실행과 실적","hero.flow.5":"제조원가","hero.flow.5.d":"제조원가 산출과 관리","hero.flow.foot":"현재 운영 중인 시스템 7개",
+      "cases.title":"구축에서 끝나지 않고<br><em>운영</em>까지 맡습니다","cases.desc":"고객사에서 실제로 한 일과 지금까지 이어지고 있는 결과입니다.",
+      "cases.label.context":"상황","cases.label.work":"한 일","cases.label.result":"결과",
+      "cases.1.context":"회사 설립 이전부터 구축·유지보수해 온 E-SI(협력업체 자재 구매 SCM)는 ASP 기반 시스템이었습니다.","cases.1.work":"2014년 회사 설립과 함께 E-SI를 ASP.NET(C#)으로 개편하고, 전자계약·구매원가·SAP 연계 모니터링을 추가했습니다.","cases.1.result":"2014년부터 지금까지 운영을 이어 오고 있으며, 현재 E-SI를 포함해 6개 시스템을 맡고 있습니다.",
+      "cases.2.work":"2018년 MES를 구축했습니다.","cases.2.result":"구축 이후 지금까지 유지보수를 맡고 있습니다.",
+      "cases.3.work":"2016년 NEIS 기능개선 사업부터 2023년 4세대 NEIS 구축·기술지원 사업까지 참여했습니다.","cases.3.result":"2024·2025년에도 기술지원과 유치원 관련 사업에 참여했습니다.",
+      "ai.roadmap.label":"준비 중","ai.roadmap":"AI 기반 생산계획·재고관리, 원가·품질·설비 데이터 분석",
       "hero.sub":"주식회사 새암정보는 구매원가·제조원가·SCM·전자계약으로 제조기업의 핵심 업무를 하나로 잇고, 공공사업에 특화된 IT 서비스를 제공하는 IT 전문기업입니다.",
       "hero.btn.primary":"사업영역 보기","hero.btn.ghost":"문의하기",
       "about.title":"'새암'은 <em>샘</em>의 옛말입니다",
       "about.desc":"고객의 기술과 능력이 샘솟듯 넘쳐날 수 있도록, 맞춤형 IT 솔루션으로 기업의 지속 가능한 성장을 돕는 신뢰할 수 있는 파트너가 되겠습니다.",
-      "about.stat.founded":"설립 연도","about.stat.suffix.core":"개","about.stat.core":"운영 중인 시스템","about.stat.clients":"주요 고객사","about.stat.suffix.years":"년+","about.stat.expertise":"축적된 전문성",
+      "about.stat.suffix.core":"개","about.stat.core":"운영 중인 시스템","about.stat.clients":"주요 고객사","about.stat.suffix.years":"년+","about.stat.expertise":"2014년 설립 · 축적된 전문성",
       "mv.mission.1":"끊임없는 기술 혁신을 통해 고객에게 최상의 가치 제공","mv.mission.2":"맞춤형 IT 솔루션으로 경쟁력 강화 및 비용 절감 실현","mv.mission.3":"기업의 지속 가능한 성장과 운영 최적화 지원",
       "mv.vision.1":"디지털 혁신을 선도하는 글로벌 IT 기업으로 성장","mv.vision.2":"스마트 제조 및 공공 IT 서비스를 통한 가치 창출","mv.vision.3":"데이터 기반 자동화 기술로 고객사의 운영 효율 증대","mv.vision.4":"AI 및 빅데이터를 활용한 최적화된 솔루션 제공",
       "biz.title":"제조와 공공을 중심으로,<br><em>영역을 넓혀가는</em> 전문성",
@@ -1147,8 +1251,6 @@
       "clients.status.live":"운영 중","clients.status.built":"구축","clients.status.joined":"사업 참여","clients.status.done":"수행","clients.others":"함께한 고객사",
       "ai.title":"축적된 도메인 위에<br><em>인공지능</em>을 더하다","ai.desc":"오랜 현장 경험에서 나온 데이터와 노하우에 AI를 결합해, 제조업과 IT 개발의 디지털 혁신을 선도합니다.",
       "ai.card.1.status":"적용 중","ai.card.1.title":"AI 활용 개발·유지보수","ai.card.1.desc":"운영 중인 시스템의 유지보수를 위한 사내 개발 하네스(공통 개발·검증 기반) 구축과 개발 코딩에 AI 도구를 적용해, 요구사항 분석부터 코드 생성·검토까지 개발 속도와 품질을 함께 높이고 있습니다.",
-      "ai.card.2.status":"준비 중","ai.card.2.title":"AI 기반 생산계획·재고관리","ai.card.2.desc":"축적된 MES·SCM 데이터를 바탕으로 수요 예측과 생산 일정 자동 생성 모델을 준비하고 있습니다. 운영 중인 고객사 현장부터 순차 적용할 계획입니다.",
-      "ai.card.3.status":"준비 중","ai.card.3.title":"데이터 분석·최적화","ai.card.3.desc":"원가·품질·설비 데이터에서 이상 징후와 개선 여지를 찾아내는 분석 서비스를 준비하고 있습니다.",
       "history.title":"성장의 <em>발자취</em>","history.desc":"한 걸음씩 쌓아온 기술과 신뢰의 기록입니다.",
       "history.2025.title":"AI 사업본부 신설","history.2025.desc":"제조·공공 특화 AI 솔루션 개발 전담 조직을 출범하고 본격적인 AI 전환에 착수했습니다.",
       "history.2020.title":"디센터 1976으로 사옥 이전","history.2020.desc":"창업보육센터에서의 6년을 마무리하고 대구 디센터 1976에 새 둥지를 틀며 한 단계 도약했습니다.",
@@ -1178,12 +1280,20 @@
       "nav.about":"About","nav.business":"Business","nav.clients":"Clients","nav.ai":"AI","nav.history":"History","nav.contact":"Contact",
       "brand.name":"SAEAM","brand.tagline":"INFORMATION",
       "hero.badge":"Your manufacturing & public-sector IT partner since 2014",
-      "hero.title":"Where Technology Wells Up,<br><em>Capabilities Overflow</em>",
+      "hero.title":"Cost, SCM and MES for manufacturers,<br>public-sector systems — <em>built and operated</em>",
+      "hero.slogan":"So that our clients' capabilities well up and overflow",
+      "hero.flow.title":"MANUFACTURING WORKFLOW","hero.flow.1":"E-Contracts","hero.flow.1.d":"Contracts with suppliers","hero.flow.2":"Supplier Purchasing (SCM)","hero.flow.2.d":"Material orders and deliveries","hero.flow.3":"Purchasing Cost","hero.flow.3.d":"Purchase pricing and cost","hero.flow.4":"Production (MES)","hero.flow.4.d":"Shop-floor execution and results","hero.flow.5":"Manufacturing Cost","hero.flow.5.d":"Manufacturing cost calculation","hero.flow.foot":"7 systems currently in operation",
+      "cases.title":"We don't stop at delivery.<br>We <em>operate</em>.","cases.desc":"What we actually did for our clients, and how it continues today.",
+      "cases.label.context":"Context","cases.label.work":"Work","cases.label.result":"Result",
+      "cases.1.context":"E-SI (supplier purchasing SCM), which we had built and maintained since before the company was founded, was an ASP-based system.","cases.1.work":"On founding the company in 2014, we rebuilt E-SI on ASP.NET (C#) and added e-contracts, purchasing cost and SAP-integration monitoring.","cases.1.result":"In continuous operation since 2014; today we run six systems including E-SI.",
+      "cases.2.work":"Built the MES in 2018.","cases.2.result":"We have maintained it ever since.",
+      "cases.3.work":"Participated from the 2016 NEIS enhancement project through the 2023 4th-generation NEIS build and technical-support project.","cases.3.result":"Continued in 2024 and 2025 with technical support and kindergarten-related projects.",
+      "ai.roadmap.label":"In preparation","ai.roadmap":"AI-driven production planning & inventory; cost, quality and equipment data analytics",
       "hero.sub":"SAEAM Information connects manufacturers' core operations — purchasing cost, manufacturing cost, SCM and e-contracts — and delivers IT services specialized for public-sector projects.",
       "hero.btn.primary":"Explore our work","hero.btn.ghost":"Get in touch",
       "about.title":"'Saeam' means a <em>wellspring</em>",
       "about.desc":"Just as a spring never runs dry, we help your technology and capabilities well up and overflow — a trusted partner for sustainable growth, powered by tailored IT solutions.",
-      "about.stat.founded":"Founded","about.stat.suffix.core":"","about.stat.core":"Systems in operation","about.stat.clients":"Key clients","about.stat.suffix.years":"+","about.stat.expertise":"Years of Expertise",
+      "about.stat.suffix.core":"","about.stat.core":"Systems in operation","about.stat.clients":"Key clients","about.stat.suffix.years":"+","about.stat.expertise":"Years of expertise, founded 2014",
       "mv.mission.1":"Deliver the highest value through relentless technical innovation","mv.mission.2":"Strengthen competitiveness and cut costs with tailored IT solutions","mv.mission.3":"Support sustainable growth and optimized operations",
       "mv.vision.1":"Grow into a global IT company leading digital innovation","mv.vision.2":"Create value through smart manufacturing and public-sector IT","mv.vision.3":"Boost clients' efficiency with data-driven automation","mv.vision.4":"Deliver optimized solutions powered by AI and big data",
       "biz.title":"Built on manufacturing and public services,<br><em>reaching</em> ever further",
@@ -1206,8 +1316,6 @@
       "clients.status.live":"In operation","clients.status.built":"Delivered","clients.status.joined":"Participated","clients.status.done":"Completed","clients.others":"Also worked with",
       "ai.title":"Layering <em>AI</em> onto<br>deep domain expertise","ai.desc":"By pairing AI with years of on-the-ground experience — our field data and domain expertise — we lead digital innovation in manufacturing and software development.",
       "ai.card.1.status":"In use","ai.card.1.title":"AI-Assisted Development & Maintenance","ai.card.1.desc":"We apply AI tools to building our in-house development harness (shared build-and-verify base) for maintaining live systems and to day-to-day coding — from requirements analysis to code generation and review — raising both speed and quality.",
-      "ai.card.2.status":"In preparation","ai.card.2.title":"AI-Driven Production Planning & Inventory","ai.card.2.desc":"Using accumulated MES/SCM data, we are preparing demand-forecasting and automatic scheduling models, to be rolled out first at the client sites we already operate.",
-      "ai.card.3.status":"In preparation","ai.card.3.title":"Data Analytics & Optimization","ai.card.3.desc":"We are preparing analytics services that surface anomalies and improvement opportunities in cost, quality and equipment data.",
       "history.title":"Milestones of <em>growth</em>","history.desc":"A record of technology and trust, built one step at a time.",
       "history.2025.title":"AI Business Division launched","history.2025.desc":"Established a dedicated team for manufacturing- and public-sector AI solutions, beginning a full-scale AI transition.",
       "history.2020.title":"Moved to D-Center 1976","history.2020.desc":"After six years at the startup incubator, we relocated to D-Center 1976 in Daegu and scaled our operations.",

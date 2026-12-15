@@ -25,7 +25,15 @@
 | key | ko | en |
 |---|---|---|
 | hero.badge | 2014년부터 함께한 제조·공공 IT 파트너 | Your manufacturing & public-sector IT partner since 2014 |
-| hero.title | 고객의 능력이 / 샘솟듯 넘쳐나도록 | Where Technology Wells Up, / Capabilities Overflow |
+| hero.title | 제조 원가·SCM·MES와 / 공공 시스템을 구축·운영합니다 | Cost, SCM and MES for manufacturers, / public-sector systems — built and operated |
+| hero.slogan | 고객의 능력이 샘솟듯 넘쳐나도록 | So that our clients' capabilities well up and overflow |
+| hero.flow.title | 제조 업무 흐름 | MANUFACTURING WORKFLOW |
+| hero.flow.1 / .1.d | 전자계약 / 협력업체와 계약 체결 | E-Contracts / Contracts with suppliers |
+| hero.flow.2 / .2.d | 협력업체 구매 (SCM) / 자재 발주와 납품 | Supplier Purchasing (SCM) / Material orders and deliveries |
+| hero.flow.3 / .3.d | 구매원가 / 구매 단가와 원가 관리 | Purchasing Cost / Purchase pricing and cost |
+| hero.flow.4 / .4.d | 생산 (MES) / 생산 현장 실행과 실적 | Production (MES) / Shop-floor execution and results |
+| hero.flow.5 / .5.d | 제조원가 / 제조원가 산출과 관리 | Manufacturing Cost / Manufacturing cost calculation |
+| hero.flow.foot | 현재 운영 중인 시스템 7개 | 7 systems currently in operation |
 | hero.sub | 주식회사 새암정보는 구매원가·제조원가·SCM·전자계약으로 제조기업의 핵심 업무를 하나로 잇고, 공공사업에 특화된 IT 서비스를 제공하는 IT 전문기업입니다. | SAEAM Information connects manufacturers' core operations — purchasing cost, manufacturing cost, SCM and e-contracts — and delivers IT services specialized for public-sector projects. |
 | hero.btn.primary | 사업영역 보기 | Explore our work |
 | hero.btn.ghost | 문의하기 | Get in touch |
@@ -36,10 +44,9 @@
 | about.tag | About Saeam | About Saeam |
 | about.title | '새암'은 샘의 옛말입니다 | 'Saeam' means a wellspring |
 | about.desc | 고객의 기술과 능력이 샘솟듯 넘쳐날 수 있도록, 맞춤형 IT 솔루션으로 기업의 지속 가능한 성장을 돕는 신뢰할 수 있는 파트너가 되겠습니다. | Just as a spring never runs dry, we help your technology and capabilities well up and overflow — a trusted partner for sustainable growth, powered by tailored IT solutions. |
-| about.stat.founded | 설립 연도 | Founded |
 | about.stat.core | 제조·공공 핵심 사업 | Core business areas |
 | about.stat.clients | 주요 고객사 | Key clients |
-| about.stat.expertise | 축적된 전문성 | Years of Expertise |
+| about.stat.expertise | 2014년 설립 · 축적된 전문성 | Years of expertise, founded 2014 |
 
 > stats 숫자/접미사: 2014 / 2 / 10+ / 12+ (접미사 "대·년+"는 en에서 제거, 라벨로 흡수)
 
@@ -78,6 +85,20 @@
 | biz.etc.desc | 무역·물류 관리부터 연구기관 종합행정까지, 고객의 업무 환경에 맞춘 시스템을 구축합니다. | From trade and logistics to integrated research-institute administration, we build systems tailored to each client's environment. |
 | biz.etc.tag.1 | 무역·물류 관리 시스템 | Trade & Logistics Systems |
 | biz.etc.tag.2 | 연구기관 종합행정 시스템 | Research-Institute Admin Systems |
+
+## Cases — C톤(사실형)
+| key | ko | en |
+|---|---|---|
+| cases.title | 구축에서 끝나지 않고 / 운영까지 맡습니다 | We don't stop at delivery. / We operate. |
+| cases.desc | 고객사에서 실제로 한 일과 지금까지 이어지고 있는 결과입니다. | What we actually did for our clients, and how it continues today. |
+| cases.label.context / work / result | 상황 / 한 일 / 결과 | Context / Work / Result |
+| cases.1.context | 회사 설립 이전부터 구축·유지보수해 온 E-SI(협력업체 자재 구매 SCM)는 ASP 기반 시스템이었습니다. | E-SI (supplier purchasing SCM), which we had built and maintained since before the company was founded, was an ASP-based system. |
+| cases.1.work | 2014년 회사 설립과 함께 E-SI를 ASP.NET(C#)으로 개편하고, 전자계약·구매원가·SAP 연계 모니터링을 추가했습니다. | On founding the company in 2014, we rebuilt E-SI on ASP.NET (C#) and added e-contracts, purchasing cost and SAP-integration monitoring. |
+| cases.1.result | 2014년부터 지금까지 운영을 이어 오고 있으며, 현재 E-SI를 포함해 6개 시스템을 맡고 있습니다. | In continuous operation since 2014; today we run six systems including E-SI. |
+| cases.2.work | 2018년 MES를 구축했습니다. | Built the MES in 2018. |
+| cases.2.result | 구축 이후 지금까지 유지보수를 맡고 있습니다. | We have maintained it ever since. |
+| cases.3.work | 2016년 NEIS 기능개선 사업부터 2023년 4세대 NEIS 구축·기술지원 사업까지 참여했습니다. | Participated from the 2016 NEIS enhancement project through the 2023 4th-generation NEIS build and technical-support project. |
+| cases.3.result | 2024·2025년에도 기술지원과 유치원 관련 사업에 참여했습니다. | Continued in 2024 and 2025 with technical support and kindergarten-related projects. |
 
 ## Clients — C톤
 | key | ko | en |
@@ -125,6 +146,9 @@
 | ai.card.2.desc | 코딩 자동화와 지능형 오류 감지·수정으로 소프트웨어 개발 생산성을 높이고 품질을 향상시킵니다. | Automated coding and intelligent error detection boost both the productivity and quality of software development. |
 | ai.card.3.title | 데이터 마이닝·최적화 | Data Mining & Optimization |
 | ai.card.3.desc | AI와 빅데이터 기술을 접목해 데이터 기반의 최적화된 솔루션을 제공하고 스마트한 운영을 지원합니다. | We fuse AI with big-data techniques to deliver data-driven, optimized solutions and smarter operations. |
+
+| ai.roadmap.label | 준비 중 | In preparation |
+| ai.roadmap | AI 기반 생산계획·재고관리, 원가·품질·설비 데이터 분석 | AI-driven production planning & inventory; cost, quality and equipment data analytics |
 
 ## History — C톤(사실형)
 | key | ko | en |
